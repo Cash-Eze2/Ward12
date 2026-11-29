@@ -29,7 +29,7 @@ export const Route = createFileRoute("/country/$iso3")({
 function CountryPage() {
   const country = Route.useLoaderData();
   return (
-    <div className="mx-auto max-w-3xl space-y-6 px-4 py-8">
+    <div className="mx-auto max-w-6xl space-y-6 px-4 py-8">
       <Button asChild variant="outline">
         <Link to="/planner">← Planner dashboard</Link>
       </Button>

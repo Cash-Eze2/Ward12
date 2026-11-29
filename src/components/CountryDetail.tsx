@@ -1,21 +1,13 @@
 import { useState } from "react";
-import {
-  CartesianGrid,
-  Line,
-  LineChart,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from "recharts";
 import { dataset } from "../lib/dataset";
 import type { CareProfile, Country, ScenarioLevel } from "../types/data";
 import { Button } from "./ui/button";
+import { CountryTrendCharts } from "./CountryTrendCharts";
+import { CountryCalculations } from "./CountryCalculations";
 const fmt = (n: number, d = 1) =>
   n.toLocaleString("en-GB", { maximumFractionDigits: d, minimumFractionDigits: d });
 
 export function CountryDetail({ c }: { c: Country }) {
-  const trend = dataset.trends[c.iso3];
   const [profile, setProfile] = useState<CareProfile>("primary_care");
   const presets = dataset.estimator.presets.filter(
     (p) => p.iso3 === c.iso3 && p.profile === profile,
@@ -24,19 +16,61 @@ export function CountryDetail({ c }: { c: Country }) {
 
   return (
     <section aria-labelledby="detail-h" className="min-w-0 space-y-6">
-      <div>
-        <h2 id="detail-h" className="text-xl font-semibold">
-          {c.country_name}
-        </h2>
-        <p className="text-sm text-muted-foreground">
-          {c.who_region} · {c.income_group} · {fmt(c.population_millions)}m people
-        </p>
-        <div className="mt-2 flex flex-wrap gap-2">
+      <header className="space-y-4">
+        <div>
+          <p className="text-sm text-muted-foreground">
+            {c.iso3} · {c.who_region} · {c.income_group}
+          </p>
+          <h1 id="detail-h" className="mt-2 text-3xl font-semibold">
+            {c.country_name}
+          </h1>
+        </div>
+        <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
+          <div>
+            <p className="text-xs text-muted-foreground">Need score / 100</p>
+            <p className="mt-1 text-2xl font-semibold tabular-nums">{c.need_score_0_100}</p>
+          </div>
+          <div>
+            <p className="text-xs text-muted-foreground">Need rank</p>
+            <p className="mt-1 text-2xl font-semibold tabular-nums">
+              #{c.need_rank}
+              <span className="ml-1 text-sm font-normal text-muted-foreground">
+                of {dataset.countries.length}
+              </span>
+            </p>
+          </div>
           <Tag tone="neutral">{c.quadrant}</Tag>
-          <Tag tone="neutral">{c.efficiency_tag}</Tag>
           {c.low_workforce_flag && <Tag tone="bad">Low workforce</Tag>}
         </div>
-      </div>
+        <div>
+          <h2 className="text-sm font-semibold">Main drivers</h2>
+          <p className="mt-1 text-sm text-muted-foreground">{c.main_drivers}</p>
+        </div>
+      </header>
+      <section aria-labelledby="recovery-heading" className="space-y-4 border-y border-border py-6">
+        <h2 id="recovery-heading" className="text-xs font-medium uppercase text-muted-foreground">
+          Recovery
+        </h2>
+        <p className="max-w-4xl text-xl font-medium leading-relaxed">{c.recovery_headline}.</p>
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+          <dl className="flex flex-wrap gap-6">
+            <div>
+              <dt className="text-xs text-muted-foreground">ED gap (pts)</dt>
+              <dd className="mt-1 text-lg font-semibold tabular-nums">{c.ed_gap_pts}</dd>
+            </div>
+            <div>
+              <dt className="text-xs text-muted-foreground">Recovery progress</dt>
+              <dd className="mt-1 text-lg font-semibold tabular-nums">
+                {c.recovery_progress_pct}%
+              </dd>
+            </div>
+          </dl>
+          <div className="flex flex-wrap gap-2">
+            <Tag tone={c.recovery_tag === "Still strained" ? "bad" : "ok"}>{c.recovery_tag}</Tag>
+            <Tag tone="neutral">{c.efficiency_tag}</Tag>
+          </div>
+        </div>
+      </section>
 
       <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         <Metric label="Doctors / 1,000" value={fmt(c.doctors_per_1000, 2)} />
@@ -47,53 +81,7 @@ export function CountryDetail({ c }: { c: Country }) {
         <Metric label="Elective wait" value={`${fmt(c.elective_wait_weeks)} wks`} />
       </dl>
 
-      <div>
-        <h3 className="font-semibold">Main drivers</h3>
-        <p className="mt-1 text-sm text-muted-foreground">{c.main_drivers}</p>
-      </div>
-
-      <div>
-        <h3 className="font-semibold">ED 4-hour performance over time</h3>
-        <p className="mt-1 text-sm text-muted-foreground">{c.recovery_headline}.</p>
-        {trend && (
-          <figure
-            className="mt-3 h-56"
-            aria-label={`Line chart of ED 4-hour performance for ${c.country_name}, from ${fmt(c.ed_baseline)}% baseline to ${fmt(c.ed_recent)}% recently`}
-          >
-            <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={trend.quarterly} margin={{ left: -16, right: 8, top: 8 }}>
-                <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" />
-                <XAxis
-                  dataKey="year_quarter"
-                  tick={{ fontSize: 11, fill: "var(--muted-foreground)" }}
-                  interval={3}
-                />
-                <YAxis
-                  tick={{ fontSize: 11, fill: "var(--muted-foreground)" }}
-                  domain={["auto", "auto"]}
-                  unit="%"
-                />
-                <Tooltip
-                  contentStyle={{
-                    background: "var(--popover)",
-                    border: "1px solid var(--border)",
-                    borderRadius: 8,
-                  }}
-                />
-                <Line
-                  type="monotone"
-                  dataKey="ed_4hr_pct"
-                  name="ED within 4h (%)"
-                  stroke="var(--primary)"
-                  strokeWidth={2}
-                  dot={false}
-                  isAnimationActive={false}
-                />
-              </LineChart>
-            </ResponsiveContainer>
-          </figure>
-        )}
-      </div>
+      <CountryTrendCharts country={c} />
 
       <div>
         <h3 className="font-semibold">Capacity freed by diverting consults</h3>
@@ -132,6 +120,7 @@ export function CountryDetail({ c }: { c: Country }) {
           {dataset.estimator.config.scenario_note}. Assumptions are placeholders pending citation.
         </p>
       </div>
+      <CountryCalculations country={c} />
     </section>
   );
 }

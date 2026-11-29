@@ -1,4 +1,5 @@
-# Planner update
-- [x] Add filtered, labelled quadrant scatter chart and ranked table using supplied values.
-- [x] Open country detail pages from chart points and table links.
-- [x] Verify filtering, navigation, and mobile layout; run focused tests.
+# Country page update
+- [ ] Expand country header and recovery summary with supplied scores and badges.
+- [ ] Add phase-shaded quarterly charts, ED baseline, and dual-axis workforce history.
+- [ ] Add expandable calculation notes from supplied fields and configuration.
+- [ ] Verify country navigation, charts, expansion, mobile layout, and focused tests.

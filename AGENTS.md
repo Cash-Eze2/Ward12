@@ -35,3 +35,5 @@ use the editor.
 - Shared nav + disclaimer banner live in src/components/SiteHeader.tsx, rendered in __root.tsx so every page shows them.
 
 - Planner filters share src/lib/planner.ts and use only supplied country fields; country detail presentation is shared in CountryDetail so point and table navigation show the same data.
+
+- CountryTrendCharts uses numeric quarter positions for contiguous phase bands and separate workforce axes for density and vacancy percent; supplied metric values remain unchanged.
