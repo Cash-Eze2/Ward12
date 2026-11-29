@@ -33,3 +33,5 @@ use the editor.
 - Never create or modify src/lib/routing or src/data (user rule; data is user-owned).
 - Data JSON is imported only via src/lib/dataset.ts (one cast to types in src/types/data.ts).
 - Shared nav + disclaimer banner live in src/components/SiteHeader.tsx, rendered in __root.tsx so every page shows them.
+
+- Planner filters share src/lib/planner.ts and use only supplied country fields; country detail presentation is shared in CountryDetail so point and table navigation show the same data.
