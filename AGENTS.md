@@ -12,6 +12,7 @@ Hackathon prototype (24-hour build). Two surfaces: a **planner dashboard** (whic
 7. Never describe low, central, and high as confidence intervals. They are joint scenarios (low diversion x low uptake, and so on).
 
 ## Routes
+- `/ (landing page)`: two large cards linking to `/check` and `/planner`.
 - `/planner`: quadrant scatter (x = `workforce_axis`, y = `strain_axis`), filters (income_group, who_region, "lowest quarter of workforce density" via `low_workforce_flag`), ranked table by `need_rank`. Clicking a country opens its profile.
 - `/country/:iso3`: header (name, score, rank, quadrant, `main_drivers`), `recovery_headline` shown first, then `recovery_tag` and `efficiency_tag` as secondary badges, trend charts with pandemic-phase bands, and the impact estimator panel.
 - `/check`: placeholder ("Symptom routing tool, coming soon").
