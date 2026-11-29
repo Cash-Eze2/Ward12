@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+# AGENTS
+
+- Never create or modify src/lib/routing or src/data (user rule; data is user-owned).
+- Shared nav + disclaimer banner live in src/components/SiteHeader.tsx, rendered in __root.tsx so every page shows them.
