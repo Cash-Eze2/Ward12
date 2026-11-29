@@ -4,6 +4,7 @@ import type { CareProfile, Country, ScenarioLevel } from "../types/data";
 import { Button } from "./ui/button";
 import { CountryTrendCharts } from "./CountryTrendCharts";
 import { CountryCalculations } from "./CountryCalculations";
+import { ImpactEstimator } from "./ImpactEstimator";
 const fmt = (n: number, d = 1) =>
   n.toLocaleString("en-GB", { maximumFractionDigits: d, minimumFractionDigits: d });
 
@@ -84,7 +85,9 @@ export function CountryDetail({ c }: { c: Country }) {
       <CountryTrendCharts country={c} />
 
       <div>
-        <h3 className="font-semibold">Capacity freed by diverting consults</h3>
+        <h3 className="font-semibold">
+          Capacity freed by diverting doctor-delivered consultations
+        </h3>
         <fieldset className="mt-2 flex gap-2">
           <legend className="sr-only">Care profile</legend>
           {(["primary_care", "emergency_care"] as const).map((p) => (
@@ -120,6 +123,7 @@ export function CountryDetail({ c }: { c: Country }) {
           {dataset.estimator.config.scenario_note}. Assumptions are placeholders pending citation.
         </p>
       </div>
+      <ImpactEstimator key={profile} country={c} profile={profile} onProfileChange={setProfile} />
       <CountryCalculations country={c} />
     </section>
   );

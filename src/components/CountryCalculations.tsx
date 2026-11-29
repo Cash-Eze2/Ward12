@@ -75,7 +75,8 @@ export function CountryCalculations({ country }: { country: Country }) {
               ))}
             </dl>
             <p>
-              Placeholder assumptions: {assumptions.minutes_per_consult} minutes per consult;{" "}
+              Placeholder assumptions: {assumptions.minutes_per_consult} minutes per
+              doctor-delivered consultation;{" "}
               {assumptions.hours_per_doctor_year} hours per doctor per year;{" "}
               {
                 assumptions.doctor_delivered_consults_per_person_by_income_group[
