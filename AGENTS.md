@@ -1,39 +1,40 @@
-<!-- LOVABLE:BEGIN -->
-> [!IMPORTANT]
-> This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
-> published git history — force pushing, or rebasing/amending/squashing commits
-> that are already pushed — as it rewrites history on Lovable's side and the
-> user will likely lose their project history.
->
-> Commits you push to the connected branch sync back to Lovable and show up in
-> the editor, so keep the branch in a working state.
+# Ward12: rules for coding agents
 
-## What Lovable manages
+Hackathon prototype (24-hour build). Two surfaces: a **planner dashboard** (which countries need a pharmacy-first pathway most, and how much it would help) and a **symptom routing tool** (built by another developer, placeholder here). All figures come from a **synthetic** dataset. Keep changes small, working, and easy to demo.
 
-Rules outside this block are the project's own. Change the pieces below in
-Lovable, not by hand. With the [Lovable MCP](https://mcp.lovable.dev)
-connected, `send_message` asks Lovable to do it; otherwise ask the user to
-use the editor.
+## Non-negotiable rules
+1. Every page shows this banner: "Prototype on a synthetic dataset. Not medical advice. Figures are not real-world evidence."
+2. **Never recalculate** need scores, axes, quadrants, ranks, tags, or the low/central/high presets. Read them from `src/data/data.json`. The only calculation in the app is the estimator slider panel, using the formulas below.
+3. **Never show any effect on ED performance or elective waits.** The data does not support one.
+4. **Do not edit `src/data/`** (read-only) or **`src/lib/routing/`** (owned by another developer).
+5. No API keys, secrets, login, or backend. Ask before adding a dependency.
+6. Call the planner "planner" and the patient-facing person "user". Say "doctor-delivered consultations", never just "consultations".
+7. Never describe low, central, and high as confidence intervals. They are joint scenarios (low diversion x low uptake, and so on).
 
-- **Database.** Do not add or edit `supabase/migrations/` or `drizzle/`.
-  Ask Lovable to change the schema.
-- **Generated files.** Do not edit a file whose header says it is automatically
-  generated.
-- **AI gateway.** Keep model calls on Lovable's gateway, and keep
-  `LOVABLE_API_KEY` out of browser code.
-- **Connectors.** Lovable provides native connectors. `list_connectors` shows
-  which are enabled; `add_connector` only returns the dashboard link. When a
-  connector is enabled, calls go through the connector gateway and need
-  `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
-  own key and store it in Secrets.
-- **Secrets.** Lovable manages them. Do not put secret values in the repo.
-<!-- LOVABLE:END -->
-# AGENTS
+## Routes
+- `/planner`: quadrant scatter (x = `workforce_axis`, y = `strain_axis`), filters (income_group, who_region, "lowest quarter of workforce density" via `low_workforce_flag`), ranked table by `need_rank`. Clicking a country opens its profile.
+- `/country/:iso3`: header (name, score, rank, quadrant, `main_drivers`), `recovery_headline` shown first, then `recovery_tag` and `efficiency_tag` as secondary badges, trend charts with pandemic-phase bands, and the impact estimator panel.
+- `/check`: placeholder ("Symptom routing tool, coming soon").
+- `/concept`: clearly labelled concept preview of affordable near-expiry stock. Fictional sample data, no working features.
+- `/method`: need-score recipe, recovery and efficiency logic, estimator formulas (source text in `method.md`).
 
-- Never create or modify src/lib/routing or src/data (user rule; data is user-owned).
-- Data JSON is imported only via src/lib/dataset.ts (one cast to types in src/types/data.ts).
-- Shared nav + disclaimer banner live in src/components/SiteHeader.tsx, rendered in __root.tsx so every page shows them.
+## Data contract: `src/data/data.json`
+Top-level keys: `meta`, `phases`, `countries[]`, `trends[iso3].quarterly` and `.workforce`, `estimator.inputs[]`, `.presets[]`, `.sensitivity[]`, `.config`.
+Key `countries` fields: `iso3`, `country_name`, `income_group`, `who_region`, `staff` (doctors + nurses per 1,000), `workforce_axis`, `strain_axis`, `need_score_0_100`, `need_rank`, `quadrant`, `main_drivers`, `low_workforce_flag`, `ed_baseline`, `ed_gap_pts`, `recovery_progress_pct`, `recovery_headline`, `recovery_tag`, `efficiency_tag`.
 
-- Planner filters share src/lib/planner.ts and use only supplied country fields; country detail presentation is shared in CountryDetail so point and table navigation show the same data.
+## Estimator formulas (browser-side)
+- `doctor_hours_freed = population * doctor_consults_per_person * diversion * uptake * minutes_per_consult / 60`
+- `extra_doctors_per_1000 = hours_freed / hours_per_doctor_year / population * 1000`
+- `pct_doctor_capacity_freed = 100 * hours_freed / (doctors_per_1000 * population / 1000 * hours_per_doctor_year)`
+Inputs per country are in `estimator.inputs`; `minutes_per_consult` and `hours_per_doctor_year` are in `estimator.config`. Sliders: diversion 0 to 30%, uptake 0 to 100%. Label results: "Scenario on synthetic data using placeholder assumptions."
 
-- CountryTrendCharts uses numeric quarter positions for contiguous phase bands and separate workforce axes for density and vacancy percent; supplied metric values remain unchanged.
+## Checks before saying a task is done
+- Uganda has `need_rank` 1 and score 100. Norway ranks last with score 0.
+- Nigeria, primary care, central preset: about 2.85 million doctor hours, about 1.7% of doctor capacity.
+- United Kingdom, same preset: about 2.85 million hours, about 0.75%.
+- Malawi, sensitivity multiplier 1.0: about 6.94% of capacity.
+- `npm run build` passes with no type errors.
+
+## Workflow
+- One small task at a time. Show a diff summary. Do not rewrite unrelated files.
+- Work on a feature branch. Pull the latest `main` before merging. Lovable syncs `main`, so do not push broken code there.
