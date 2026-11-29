@@ -17,7 +17,7 @@ export function SiteHeader() {
       </div>
       <nav aria-label="Main" className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
         <Link to="/planner" className="text-lg font-semibold tracking-tight text-foreground">
-          Care Planner
+          Ward12
         </Link>
         <ul className="flex gap-1">
           {links.map((l) => (

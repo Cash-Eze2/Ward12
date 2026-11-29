@@ -3,9 +3,9 @@ import { createFileRoute } from "@tanstack/react-router";
 export const Route = createFileRoute("/check")({
   head: () => ({
     meta: [
-      { title: "Check · Care Planner" },
+      { title: "Check · Ward12" },
       { name: "description", content: "Symptom routing tool, coming soon." },
-      { property: "og:title", content: "Check · Care Planner" },
+      { property: "og:title", content: "Check · Ward12" },
       { property: "og:description", content: "Symptom routing tool, coming soon." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

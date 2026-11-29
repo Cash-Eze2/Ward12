@@ -31,4 +31,5 @@ use the editor.
 # AGENTS
 
 - Never create or modify src/lib/routing or src/data (user rule; data is user-owned).
+- Data JSON is imported only via src/lib/dataset.ts (one cast to types in src/types/data.ts).
 - Shared nav + disclaimer banner live in src/components/SiteHeader.tsx, rendered in __root.tsx so every page shows them.
