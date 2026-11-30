@@ -79,16 +79,20 @@ Enables healthcare policymakers and planners to identify where pharmacy-first pa
 
 ## Install dependencies:
 - **npm install**
+---
 or
 - **bun install**
 
 ## Start the development server:
 - **npm run dev**
+---
 or
 - **bun dev**
+---
 Open http://localhost:8080 in your browser.
 - **Run tests:**
 - **npm test**
+---
 or
 - **bun test**
 
