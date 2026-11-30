@@ -69,35 +69,35 @@ Enables healthcare policymakers and planners to identify where pharmacy-first pa
 ## 🚦 Getting Started
 
 ## Prerequisites
-- **Node.js 20+ or Bun
-- **npm, pnpm, or bun
+- **Node.js 20+ or Bun**
+- **npm, pnpm, or bun**
 
 ## Local Setup
-- Clone the repository:
-- git clone https://github.com/<your-team>/<repo-name>.git
-- cd <repo-name>
+- **Clone the repository:**
+- **git clone https://github.com/<your-team>/<repo-name>.git**
+- **cd <repo-name>**
 
 ## Install dependencies:
-- npm install
-# or
-- bun install
+- **npm install**
+or
+- **bun install**
 
 ## Start the development server:
-- npm run dev
-# or
-- bun dev
+- **npm run dev**
+or
+- **bun dev**
 Open http://localhost:8080 in your browser.
-- Run tests:
-- npm test
-# or
-- bun test
+- **Run tests:**
+- **npm test**
+or
+- **bun test**
 
 ## Build for production:
-- npm run build
+- **npm run build**
 ## 🔒 Safety & Privacy Principles
 
-- **Deterministic Guardrails: The AI layer never provides open-ended medical advice; it strictly maps patient text to pre-defined condition categories.
-- **Hard Escalation: Any mention of red-flag symptoms (severe chest pain, shortness of breath, sudden weakness) short-circuits the flow directly to Emergency Care.
-- **Zero Data Retention: No health data is stored, cached, or persisted on disks, databases, or cookies.
+- **Deterministic Guardrails:** The AI layer never provides open-ended medical advice; it strictly maps patient text to pre-defined condition categories.
+- **Hard Escalation:** Any mention of red-flag symptoms (severe chest pain, shortness of breath, sudden weakness) short-circuits the flow directly to Emergency Care.
+- **Zero Data Retention:** No health data is stored, cached, or persisted on disks, databases, or cookies.
 
 ## 👥 Hackathon Team & Acknowledgments
