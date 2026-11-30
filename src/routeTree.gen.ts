@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CheckRouteImport } from './routes/check'
 import { Route as ConceptRouteImport } from './routes/concept'
+import { Route as FindCareRouteImport } from './routes/find-care'
 import { Route as MethodRouteImport } from './routes/method'
 import { Route as PlannerRouteImport } from './routes/planner'
 import { Route as CountryIso3RouteImport } from './routes/country.$iso3'
@@ -29,6 +30,11 @@ const CheckRoute = CheckRouteImport.update({
 const ConceptRoute = ConceptRouteImport.update({
   id: '/concept',
   path: '/concept',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FindCareRoute = FindCareRouteImport.update({
+  id: '/find-care',
+  path: '/find-care',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MethodRoute = MethodRouteImport.update({
@@ -51,6 +57,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/check': typeof CheckRoute
   '/concept': typeof ConceptRoute
+  '/find-care': typeof FindCareRoute
   '/method': typeof MethodRoute
   '/planner': typeof PlannerRoute
   '/country/$iso3': typeof CountryIso3Route
@@ -59,6 +66,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/check': typeof CheckRoute
   '/concept': typeof ConceptRoute
+  '/find-care': typeof FindCareRoute
   '/method': typeof MethodRoute
   '/planner': typeof PlannerRoute
   '/country/$iso3': typeof CountryIso3Route
@@ -68,6 +76,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/check': typeof CheckRoute
   '/concept': typeof ConceptRoute
+  '/find-care': typeof FindCareRoute
   '/method': typeof MethodRoute
   '/planner': typeof PlannerRoute
   '/country/$iso3': typeof CountryIso3Route
@@ -75,14 +84,28 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/check' | '/concept' | '/method' | '/planner' | '/country/$iso3'
+    | '/'
+    | '/check'
+    | '/concept'
+    | '/find-care'
+    | '/method'
+    | '/planner'
+    | '/country/$iso3'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/check' | '/concept' | '/method' | '/planner' | '/country/$iso3'
+  to:
+    | '/'
+    | '/check'
+    | '/concept'
+    | '/find-care'
+    | '/method'
+    | '/planner'
+    | '/country/$iso3'
   id:
     | '__root__'
     | '/'
     | '/check'
     | '/concept'
+    | '/find-care'
     | '/method'
     | '/planner'
     | '/country/$iso3'
@@ -92,6 +115,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CheckRoute: typeof CheckRoute
   ConceptRoute: typeof ConceptRoute
+  FindCareRoute: typeof FindCareRoute
   MethodRoute: typeof MethodRoute
   PlannerRoute: typeof PlannerRoute
   CountryIso3Route: typeof CountryIso3Route
@@ -118,6 +142,13 @@ declare module '@tanstack/react-router' {
       path: '/concept'
       fullPath: '/concept'
       preLoaderRoute: typeof ConceptRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/find-care': {
+      id: '/find-care'
+      path: '/find-care'
+      fullPath: '/find-care'
+      preLoaderRoute: typeof FindCareRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/method': {
@@ -148,6 +179,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CheckRoute: CheckRoute,
   ConceptRoute: ConceptRoute,
+  FindCareRoute: FindCareRoute,
   MethodRoute: MethodRoute,
   PlannerRoute: PlannerRoute,
   CountryIso3Route: CountryIso3Route,
