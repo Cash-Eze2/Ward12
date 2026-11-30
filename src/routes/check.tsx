@@ -1,24 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
+// Old placeholder path; the care tool now lives at /find-care.
 export const Route = createFileRoute("/check")({
-  head: () => ({
-    meta: [
-      { title: "Check · Ward12" },
-      { name: "description", content: "Symptom routing tool, coming soon." },
-      { property: "og:title", content: "Check · Ward12" },
-      { property: "og:description", content: "Symptom routing tool, coming soon." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-    ],
-  }),
-  component: Page,
+  beforeLoad: () => {
+    throw redirect({ to: "/find-care", statusCode: 301 });
+  },
 });
-
-function Page() {
-  return (
-    <section className="mx-auto max-w-3xl px-4 py-16 text-center">
-      <h1 className="text-3xl font-semibold tracking-tight">Symptom routing tool, coming soon</h1>
-      <p className="mt-3 text-muted-foreground">This tool is in development.</p>
-    </section>
-  );
-}

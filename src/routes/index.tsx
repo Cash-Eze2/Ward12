@@ -27,7 +27,7 @@ function LandingPage() {
     <section className="mx-auto max-w-4xl space-y-6 px-4 py-10">
       <div className="grid gap-4 sm:grid-cols-2">
         <Link
-          to="/check"
+          to="/find-care"
           className="block min-w-0 rounded-xl focus-visible:outline-2 focus-visible:outline-ring"
         >
           <Card className="h-full min-h-48 transition-colors hover:bg-accent">
